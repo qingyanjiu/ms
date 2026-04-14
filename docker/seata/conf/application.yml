@@ -1,0 +1,68 @@
+# Seata 2.1.0 配置文件
+
+server:
+  port: 7091
+
+spring:
+  application:
+    name: seata-server
+
+# Seata 配置
+seata:
+  config:
+    # 支持: nacos, consul, apollo, zk, etcd3, file
+    type: nacos
+    nacos:
+      server-addr: 192.168.100.58:8848
+      namespace: ""
+      group: DEFAULT_GROUP
+      username: nacos
+      password: nacos
+      data-id: seataServer.properties
+
+  registry:
+    # 支持: nacos, eureka, redis, zk, consul, etcd3, sofa, file
+    type: nacos
+    nacos:
+      application: seata-server
+      server-addr: 192.168.100.58:8848
+      namespace: ""
+      group: DEFAULT_GROUP
+      username: nacos
+      password: nacos
+
+  server:
+    service-port: 8091  # Seata TC 通信端口
+
+  store:
+    # 支持: file, db, redis, raft
+    mode: db
+    db:
+      datasource: druid
+      db-type: mysql
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://192.168.100.58:3306/ry-seata?useUnicode=true&rewriteBatchedStatements=true&serverTimezone=Asia/Shanghai
+      username: root
+      password: hxkj2024
+      min-conn: 5
+      max-conn: 30
+      global-table: global_table
+      branch-table: branch_table
+      lock-table: lock_table
+      query-limit: 100
+
+  console:
+    user:
+      username: seata
+      password: seata
+
+  security:
+    secretKey: SeataSecretKey0c382ef121d778043159209298fd40bf3850a017
+    tokenValidityInMilliseconds: 1800000
+    ignore:
+      urls: /,/**/*.css,/**/*.js,/**/*.html,/**/*.map,/**/*.svg,/**/*.png,/**/*.jpeg,/**/*.ico,/api/v1/auth/login,/version.json,/health,/error
+
+logging:
+  config: classpath:logback-spring.xml
+  file:
+    path: ${user.home}/logs/seata

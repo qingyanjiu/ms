@@ -14,14 +14,6 @@ docker-compose up -d seata
 ```bash
 # 进入 MySQL 容器
 docker exec -it ruoyi-mysql mysql -uroot -p
-
-# 执行初始化脚本（在宿主机上执行）
-docker exec -i ruoyi-mysql mysql -uroot -ppassword < seata/conf/seata-init.sql
-```
-
-或者手动执行：
-```sql
-source /path/to/seata/conf/seata-init.sql;
 ```
 
 ## 3. Nacos 配置
@@ -100,8 +92,6 @@ store.db.url=jdbc:mysql://ruoyi-mysql:3306/seata?useUnicode=true&rewriteBatchedS
 store.db.user=root
 store.db.password=password
 ```
-
-2. 确保执行了 seata-init.sql 初始化数据库
 
 ## 5. 业务代码使用
 
