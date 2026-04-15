@@ -1,26 +1,57 @@
-# Tomcat
 server:
   port: 9201
 
-# Spring
-spring: 
+spring:
   application:
-    # 应用名称
     name: ruoyi-system
+
   profiles:
-    # 环境配置
     active: dev
+
   cloud:
     nacos:
       discovery:
-        # 服务注册地址
-        server-addr: 127.0.0.1:8848
+        server-addr: localhost:8848
+
       config:
-        # 配置中心地址
-        server-addr: 127.0.0.1:8848
+        server-addr: localhost:8848
+        file-extension: yml
+
   config:
-    # 配置文件格式
-    file-extension: yml
     import:
-      - nacos:application-${spring.profiles.active}.${spring.config.file-extension}
-      - nacos:${spring.application.name}-${spring.profiles.active}.${spring.config.file-extension}
+      # 公共配置
+      - nacos:application-${spring.profiles.active}.yml
+
+      # 业务配置
+      - nacos:${spring.application.name}-${spring.profiles.active}.yml
+
+# =========================
+# Seata 客户端配置（核心）
+# =========================
+seata:
+  tx-service-group: default_tx_group
+
+  service:
+    vgroup-mapping:
+      default_tx_group: default
+
+  # =========================
+  # 注册中心（Seata TC 注册）
+  # =========================
+  registry:
+    type: nacos
+    nacos:
+      server-addr: localhost:8848
+      namespace: ""
+      group: DEFAULT_GROUP
+
+  # =========================
+  # 配置中心（Seata 配置来源）
+  # =========================
+  config:
+    type: nacos
+    nacos:
+      server-addr: localhost:8848
+      namespace: ""
+      group: DEFAULT_GROUP
+      data-id: seataClient.properties

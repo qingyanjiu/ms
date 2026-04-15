@@ -20,6 +20,7 @@
         <spring-boot.version>4.0.3</spring-boot.version>
         <spring-cloud.version>2025.1.0</spring-cloud.version>
         <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
+        <seata.version>2.1.0</seata.version>
         <spring-boot-admin.version>4.0.2</spring-boot-admin.version>
         <mybatis-spring-boot.version>4.0.1</mybatis-spring-boot.version>
         <kaptcha.version>2.3.3</kaptcha.version>
@@ -210,6 +211,23 @@
                 <groupId>com.ruoyi</groupId>
                 <artifactId>ruoyi-api-system</artifactId>
                 <version>${ruoyi.version}</version>
+            </dependency>
+
+            <!-- Seata 分布式事务 -->
+            <dependency>
+                <groupId>io.seata</groupId>
+                <artifactId>seata-spring-boot-starter</artifactId>
+                <version>${seata.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.seata</groupId>
+                <artifactId>seata-dubbo3</artifactId>
+                <version>${seata.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.seata</groupId>
+                <artifactId>seata-http</artifactId>
+                <version>${seata.version}</version>
             </dependency>
 
         </dependencies>

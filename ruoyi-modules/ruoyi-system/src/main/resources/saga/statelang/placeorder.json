@@ -1,0 +1,103 @@
+{
+  "Name": "placeOrderStateMachine",
+  "Comment": "下单Saga状态机",
+  "Version": "1.0",
+  "StartState": "CheckInventory",
+  "States": {
+    "CheckInventory": {
+      "Type": "ServiceTask",
+      "ServiceName": "inventoryService",
+      "ServiceMethod": "checkInventory",
+      "CompensateState": "CancelInventory",
+      "Next": "FreezeInventory",
+      "Status": {
+        "0": "UN",
+        "1": "SU",
+        "2": "FA"
+      },
+      "Input": [
+        "$.productCode",
+        "$.count"
+      ],
+      "Output": "$.inventoryFreezed",
+      "Retry": [
+        {
+          "MaxAttempts": 3,
+          "Interval": 1000
+        }
+      ]
+    },
+    "FreezeInventory": {
+      "Type": "ServiceTask",
+      "ServiceName": "inventoryService",
+      "ServiceMethod": "freezeInventory",
+      "CompensateState": "CancelInventory",
+      "Next": "CreateOrder",
+      "Input": [
+        "$.productCode",
+        "$.count"
+      ],
+      "Status": {
+        "0": "UN",
+        "1": "SU",
+        "2": "FA"
+      }
+    },
+    "CancelInventory": {
+      "Type": "CompensateSubTree",
+      "CompensateType": "Reverse",
+      "Next": "Fail"
+    },
+    "CreateOrder": {
+      "Type": "ServiceTask",
+      "ServiceName": "orderService",
+      "ServiceMethod": "createOrder",
+      "CompensateState": "CancelOrder",
+      "Next": "DeductAccount",
+      "Input": [
+        "$.userId",
+        "$.productCode",
+        "$.count"
+      ],
+      "Status": {
+        "0": "UN",
+        "1": "SU",
+        "2": "FA"
+      }
+    },
+    "CancelOrder": {
+      "Type": "CompensateSubTree",
+      "CompensateType": "Reverse",
+      "Next": "Fail"
+    },
+    "DeductAccount": {
+      "Type": "ServiceTask",
+      "ServiceName": "accountService",
+      "ServiceMethod": "deductAccount",
+      "CompensateState": "CompensateAccount",
+      "Next": "SuccessEnd",
+      "Input": [
+        "$.userId",
+        "$.amount"
+      ],
+      "Status": {
+        "0": "UN",
+        "1": "SU",
+        "2": "FA"
+      }
+    },
+    "CompensateAccount": {
+      "Type": "CompensateSubTree",
+      "CompensateType": "Reverse",
+      "Next": "Fail"
+    },
+    "SuccessEnd": {
+      "Type": "Succeed"
+    },
+    "Fail": {
+      "Type": "Fail",
+      "ErrorCode": "ORDER_FAILED",
+      "Message": "订单处理失败"
+    }
+  }
+}

@@ -58,16 +58,17 @@ CREATE TABLE IF NOT EXISTS `lock_table`
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
 
 -- 分布式锁表 (Seata 1.8+)
-CREATE TABLE IF NOT EXISTS `distributed_lock`
-(
-    `lock_key`       VARCHAR(64)  NOT NULL,
-    `lock_value`     VARCHAR(255) NOT NULL,
-    `expire_time`    DATETIME(3)  NOT NULL,
-    `gmt_create`     DATETIME(3)  NOT NULL,
-    `gmt_modified`   DATETIME(3)  NOT NULL,
-    `version`        INT          NOT NULL DEFAULT 0,
+CREATE TABLE IF NOT EXISTS `distributed_lock` (
+    `lock_key` char(20) NOT NULL,
+    `lock_value` varchar(20) NOT NULL,
+    `expire` bigint(20),
     PRIMARY KEY (`lock_key`)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO distributed_lock VALUES ('AsyncCommitting','',0);
+INSERT INTO distributed_lock VALUES ('RetryCommitting','',0);
+INSERT INTO distributed_lock VALUES ('RetryRollbacking','',0);
+INSERT INTO distributed_lock VALUES ('TxTimeoutCheck','',0);
 
 -- 控制表 (Seata 1.8+)
 CREATE TABLE IF NOT EXISTS `control_table`

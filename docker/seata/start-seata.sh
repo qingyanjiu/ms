@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # Seata 2.1.0 启动脚本
+export SEATA_IP=192.168.100.58
 
 SEATA_HOME=`pwd`
 
@@ -32,4 +33,5 @@ java \
 
 echo "Started! PID: $!"
 echo "Log: $SEATA_HOME/logs/seata.log"
+echo "Log: $SEATA_IP"
 echo "Stop: pkill -f seata-server"

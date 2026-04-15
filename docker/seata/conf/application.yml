@@ -27,6 +27,7 @@ seata:
       application: seata-server
       server-addr: localhost:8848
       namespace: ""
+      cluster: default
       group: DEFAULT_GROUP
       username: nacos
       password: nacos
@@ -34,22 +35,22 @@ seata:
   server:
     service-port: 8091  # Seata TC 通信端口
 
-  store:
-    # 支持: file, db, redis, raft
-    mode: db
-    db:
-      datasource: druid
-      db-type: mysql
-      driver-class-name: com.mysql.cj.jdbc.Driver
-      url: jdbc:mysql://localhost:3306/ry-seata?useUnicode=true&rewriteBatchedStatements=true&serverTimezone=Asia/Shanghai
-      username: root
-      password: hxkj2024
-      min-conn: 5
-      max-conn: 30
-      global-table: global_table
-      branch-table: branch_table
-      lock-table: lock_table
-      query-limit: 100
+#  store:
+#    # 支持: file, db, redis, raft
+#    mode: db
+#    db:
+#      datasource: druid
+#      db-type: mysql
+#      driver-class-name: com.mysql.cj.jdbc.Driver
+#      url: jdbc:mysql://localhost:3306/ry-seata?useUnicode=true&rewriteBatchedStatements=true&serverTimezone=Asia/Shanghai
+#      username: root
+#      password: hxkj2024
+#      min-conn: 5
+#      max-conn: 30
+#      global-table: global_table
+#      branch-table: branch_table
+#      lock-table: lock_table
+#      query-limit: 100
 
   console:
     user:
